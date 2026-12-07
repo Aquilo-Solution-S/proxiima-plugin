@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.proxiima.app/proxiima",
+  "title": "Proxiima",
+  "description": "Agentic memory shared across all your AI tools — source-grounded, EU-hosted, free to start.",
+  "websiteUrl": "https://app.proxiima.ai/",
+  "repository": {
+    "url": "https://github.com/Aquilo-Solution-S/proxiima-plugin",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/Aquilo-Solution-S/proxiima-plugin/main/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["1024x1024"],
+      "theme": "light"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Aquilo-Solution-S/proxiima-plugin/main/assets/icon-dark.png",
+      "mimeType": "image/png",
+      "sizes": ["1024x1024"],
+      "theme": "dark"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.proxiima.ai/mcp"
+    }
+  ]
+}
