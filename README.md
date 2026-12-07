@@ -13,6 +13,18 @@ Proxiima gives your AI tools one neutral, durable memory at [https://app.proxiim
 
 Free to start (1,000 memories, 5,000 agent reads/month, personal spaces). Upgrade anytime for higher limits and shared team groups.
 
+## What the server's tools can do
+
+The hosted MCP server at `https://app.proxiima.ai/mcp` exposes 23 tools across Proxiima's memory engine and home management, all gated by the signed-in user's permissions:
+
+- **Read and search:** list spaces (`core_memory_spaces`), recall context (`core_recall`), search memories (`core_search_memories`), walk provenance (`core_think`), inspect citations (`core_fact`), read full memories (`centauri_read_memory`), check retention (`core_retention`), view home status (`centauri_home`), read pending Questions (`centauri_question`), and follow activity events (`centauri_event`).
+- **Create and update:** store facts (`core_remember`), record utterances (`core_record_utterance`), commit multi-item episodes (`core_episode_commit`), derive abstractions and perspectives (`core_derive`, `core_interpret`), upload files (`core_upload`), restore forgotten memories (`core_restore`), and move memories between spaces (`core_transfer`).
+- **Delete and erase:** hide or permanently delete/erase memories (`core_forget`), set automatic memory deletion/retention windows (`core_set_retention`), and remove people, teams, or a deleted team's memories (`centauri_principal`).
+- **Publish and share:** create, edit, decompose, close, **share**, and **publish** goals and grant bounded goal access to other people or groups (`core_goal`).
+- **Change access and permissions:** invite people, create teams, **revoke** connected agents or devices (`centauri_principal`), add or remove group members and **change roles** (`core_membership`, `centauri_membership`), and **grant, modify, or revoke permissions** (`centauri_grant`).
+
+Proxiima tools do **not** process payments, transfer funds, or send external messages on a user's behalf.
+
 ## What this plugin includes
 
 - **Remote MCP server:** Connects directly to `https://app.proxiima.ai/mcp` over Streamable HTTP with OAuth 2.1 + PKCE sign-in.
