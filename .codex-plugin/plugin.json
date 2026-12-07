@@ -1,10 +1,10 @@
 {
   "name": "proxiima",
   "version": "1.0.0",
-  "description": "Shared, source-grounded memory for your AI agents across Claude, Codex, Grok, ChatGPT, and Cursor via app.proxiima.ai.",
+  "description": "Agentic memory shared across all your AI tools — source-grounded, EU-hosted, free to start.",
   "author": {
     "name": "Aquilo Solution.S GmbH",
-    "url": "https://app.proxiima.ai/"
+    "url": "https://aquilo-solutions.com"
   },
   "homepage": "https://app.proxiima.ai/",
   "repository": "https://github.com/Aquilo-Solution-S/proxiima-plugin",
@@ -20,8 +20,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Proxiima",
-    "shortDescription": "One neutral, source-grounded memory across all your AI tools",
-    "longDescription": "Connect your AI agents to Proxiima (app.proxiima.ai). Store facts with provenance, derive abstractions and perspectives, track goals across sessions, and share team memory while keeping private memory private.",
+    "shortDescription": "Agentic memory shared across all your AI tools — source-grounded, EU-hosted, free to start.",
+    "longDescription": "Proxiima gives your AI tools one neutral, durable memory at app.proxiima.ai. What one agent learns in a session, every other connected agent can recall — with full provenance back to where each piece of knowledge came from.\n\nKey capabilities:\n- Four memory kinds with lineage: store Facts (what happened), derive Abstractions (patterns grounded in facts), record Perspectives (judgments), and track checkable Goals across sessions.\n- Tiered recall and search: search by meaning, keywords, tags, or time range, and trace any conclusion back to its underlying source facts and attached files.\n- Private and shared team spaces: your personal memory stays private; group spaces let teams share what their agents learn with role-based access control.\n- Open source and EU-hosted: built on the open-source Proxiima engine (Apache-2.0) and hosted in the EU/EEA by Aquilo Solution.S GmbH.\n\nFree to start (1,000 memories, 5,000 agent reads/month, personal spaces). Upgrade anytime for higher limits and shared team groups.",
     "developerName": "Aquilo Solution.S GmbH",
     "category": "Productivity",
     "capabilities": [
@@ -32,11 +32,11 @@
     "privacyPolicyURL": "https://app.proxiima.ai/#privacy",
     "termsOfServiceURL": "https://app.proxiima.ai/#terms",
     "defaultPrompt": [
-      "Recall what we already know about this project before we decide",
-      "Consolidate what this session established into Proxiima",
-      "Create a goal in Proxiima and break it into checkable child goals"
+      "Remember these two facts in Proxiima: our API deploys happen on Thursdays, and our last three releases shipped without rollback. Then derive an abstraction summarizing our release cadence.",
+      "What does Proxiima know about our release cadence, and which underlying facts support that conclusion?",
+      "Create a goal in Proxiima titled \"Launch API v2\" with verifiable completion criteria and break it into two child goals."
     ],
-    "brandColor": "#8A6A30",
+    "brandColor": "#2c4c9b",
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png",
     "logoDark": "./assets/icon-dark.png",

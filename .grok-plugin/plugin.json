@@ -1,10 +1,10 @@
 {
   "name": "proxiima",
   "version": "1.0.0",
-  "description": "Shared, source-grounded memory for your AI agents. Connect to app.proxiima.ai over MCP with skills for recall, consolidation, forgetting, goals, and team spaces.",
+  "description": "Agentic memory shared across all your AI tools — source-grounded, EU-hosted, free to start.",
   "author": {
     "name": "Aquilo Solution.S GmbH",
-    "url": "https://app.proxiima.ai/"
+    "url": "https://aquilo-solutions.com"
   },
   "homepage": "https://app.proxiima.ai/",
   "repository": "https://github.com/Aquilo-Solution-S/proxiima-plugin",

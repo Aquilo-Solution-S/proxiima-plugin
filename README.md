@@ -1,13 +1,22 @@
 # Proxiima Plugin
 
-Official plugin for [Proxiima](https://app.proxiima.ai/) — one neutral, source-grounded memory underneath Claude, Codex, Grok, ChatGPT, and Cursor.
+> Agentic memory shared across all your AI tools — source-grounded, EU-hosted, free to start.
 
-Every agent you connect reads from and adds to your memory across apps and sessions, while keeping where every piece of knowledge came from. Private memory stays private; group spaces let teams share what their agents learn.
+Proxiima gives your AI tools one neutral, durable memory at [https://app.proxiima.ai/](https://app.proxiima.ai/). What one agent learns in a session, every other connected agent can recall — with full provenance back to where each piece of knowledge came from.
+
+## Key capabilities
+
+- **Four memory kinds with lineage:** store Facts (what happened), derive Abstractions (patterns grounded in facts), record Perspectives (judgments), and track checkable Goals across sessions.
+- **Tiered recall and search:** search by meaning, keywords, tags, or time range, and trace any conclusion back to its underlying source facts and attached files.
+- **Private and shared team spaces:** your personal memory stays private; group spaces let teams share what their agents learn with role-based access control.
+- **Open source and EU-hosted:** built on the open-source [Proxiima engine](https://github.com/Aquilo-Solution-S/Proxiima) (Apache-2.0) and hosted in the EU/EEA by Aquilo Solution.S GmbH.
+
+Free to start (1,000 memories, 5,000 agent reads/month, personal spaces). Upgrade anytime for higher limits and shared team groups.
 
 ## What this plugin includes
 
-- **Remote MCP server**: Connects directly to `https://app.proxiima.ai/mcp` over Streamable HTTP with OAuth 2.1 + PKCE sign-in.
-- **Skills**:
+- **Remote MCP server:** Connects directly to `https://app.proxiima.ai/mcp` over Streamable HTTP with OAuth 2.1 + PKCE sign-in.
+- **Skills:**
   - `recall` — Find the right spaces to read, choose between `core_recall`, `core_search_memories`, and `core_think`, read full memories, and trace conclusions back to their underlying Facts.
   - `consolidate` — Decide what a session established, record missing Facts, and derive Abstractions that supersede contradicted conclusions.
   - `forget` — Find every version of a subject's memories and derived conclusions, forget them in their spaces, and re-derive what still holds from surviving grounds.
@@ -32,19 +41,19 @@ Every agent you connect reads from and adds to your memory across apps and sessi
 
 ### Example prompts
 
-- *"Recall what Proxiima knows about our deployment process before we change it."*
+- *"Remember these two facts in Proxiima: our API deploys happen on Thursdays, and our last three releases shipped without rollback. Then derive an abstraction summarizing our release cadence."*
+- *"What does Proxiima know about our release cadence, and which underlying facts support that conclusion?"*
+- *"Create a goal in Proxiima titled 'Launch API v2' with verifiable completion criteria and break it into two child goals."*
 - *"Consolidate what we established in this session into Proxiima."*
-- *"Track a goal in Proxiima for shipping v2.0 and break it into checkable child goals."*
 - *"Forget our old staging server IP across Proxiima."*
-- *"Show who is in my Proxiima team and which agents are currently connected."*
 
 ## Network access & security
 
 This plugin ships **no local scripts, binaries, or lifecycle hooks**. Its only network endpoint is the hosted Proxiima MCP server:
 
-- **Endpoint**: `https://app.proxiima.ai/mcp`
-- **Authentication**: Standard OAuth 2.1 with PKCE (`/.well-known/oauth-protected-resource/mcp` and `/.well-known/oauth-authorization-server`). No static API keys are stored in the plugin.
-- **Data residency**: Memories are stored in the EU/EEA by Aquilo Solution.S GmbH.
+- **Endpoint:** `https://app.proxiima.ai/mcp`
+- **Authentication:** Standard OAuth 2.1 with PKCE (`/.well-known/oauth-protected-resource/mcp` and `/.well-known/oauth-authorization-server`). No static API keys are stored in the plugin.
+- **Data residency:** Memories are stored in the EU/EEA by Aquilo Solution.S GmbH.
 
 ## Self-hosted deployments
 
@@ -52,13 +61,13 @@ Running your own Proxiima server? See the open-source engine and deployment-agno
 
 ## Links & support
 
-- **Website & App**: [https://app.proxiima.ai/](https://app.proxiima.ai/)
+- **Website & App:** [https://app.proxiima.ai/](https://app.proxiima.ai/)
 - **Interactive Demo** (no account required): [https://app.proxiima.ai/demo](https://app.proxiima.ai/demo)
-- **Open-Source Engine**: [https://github.com/Aquilo-Solution-S/Proxiima](https://github.com/Aquilo-Solution-S/Proxiima)
-- **Privacy Policy**: [https://app.proxiima.ai/#privacy](https://app.proxiima.ai/#privacy)
-- **Terms of Service**: [https://app.proxiima.ai/#terms](https://app.proxiima.ai/#terms)
-- **Imprint**: [https://app.proxiima.ai/#imprint](https://app.proxiima.ai/#imprint)
-- **Support**: [info@aquilo-solutions.com](mailto:info@aquilo-solutions.com)
+- **Engine Documentation:** [https://github.com/Aquilo-Solution-S/Proxiima/tree/main/docs](https://github.com/Aquilo-Solution-S/Proxiima/tree/main/docs)
+- **Privacy Policy:** [https://app.proxiima.ai/#privacy](https://app.proxiima.ai/#privacy)
+- **Terms of Service:** [https://app.proxiima.ai/#terms](https://app.proxiima.ai/#terms)
+- **Imprint:** [https://app.proxiima.ai/#imprint](https://app.proxiima.ai/#imprint)
+- **Support:** [GitHub Issues](https://github.com/Aquilo-Solution-S/proxiima-plugin/issues) or [info@aquilo-solutions.com](mailto:info@aquilo-solutions.com)
 
 ## License
 

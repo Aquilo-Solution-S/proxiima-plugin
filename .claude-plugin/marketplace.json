@@ -3,15 +3,15 @@
   "name": "proxiima-plugin",
   "owner": {
     "name": "Aquilo Solution.S GmbH",
-    "url": "https://app.proxiima.ai/"
+    "url": "https://aquilo-solutions.com"
   },
   "metadata": {
-    "description": "Official Proxiima plugin for app.proxiima.ai — shared, source-grounded memory for AI agents."
+    "description": "Agentic memory shared across all your AI tools — source-grounded, EU-hosted, free to start."
   },
   "plugins": [
     {
       "name": "proxiima",
-      "description": "Shared, source-grounded memory for your AI agents via app.proxiima.ai.",
+      "description": "Agentic memory shared across all your AI tools — source-grounded, EU-hosted, free to start.",
       "source": "./",
       "category": "productivity"
     }

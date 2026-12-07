@@ -2,16 +2,16 @@
   "name": "proxiima",
   "displayName": "Proxiima",
   "version": "1.0.0",
-  "description": "Shared, source-grounded memory for your AI agents. Remember facts, derive conclusions, track goals, and share memory across Claude, Codex, Grok, ChatGPT, and Cursor via app.proxiima.ai.",
+  "description": "Agentic memory shared across all your AI tools — source-grounded, EU-hosted, free to start.",
   "icon": "./assets/icon.png",
   "mcpServers": "./.mcp.json",
   "author": {
     "name": "Aquilo Solution.S GmbH",
     "email": "info@aquilo-solutions.com",
-    "url": "https://app.proxiima.ai/"
+    "url": "https://aquilo-solutions.com"
   },
   "homepage": "https://app.proxiima.ai/",
-  "documentationUrl": "https://github.com/Aquilo-Solution-S/Proxiima/tree/main/docs",
+  "documentationUrl": "https://github.com/Aquilo-Solution-S/proxiima-plugin",
   "supportUrl": "https://github.com/Aquilo-Solution-S/proxiima-plugin/issues",
   "privacyPolicyUrl": "https://app.proxiima.ai/#privacy",
   "termsOfServiceUrl": "https://app.proxiima.ai/#terms",
