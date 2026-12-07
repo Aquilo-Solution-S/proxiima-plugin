@@ -64,9 +64,9 @@ Running your own Proxiima server? See the open-source engine and deployment-agno
 - **Website & App:** [https://app.proxiima.ai/](https://app.proxiima.ai/)
 - **Interactive Demo** (no account required): [https://app.proxiima.ai/demo](https://app.proxiima.ai/demo)
 - **Engine Documentation:** [https://github.com/Aquilo-Solution-S/Proxiima/tree/main/docs](https://github.com/Aquilo-Solution-S/Proxiima/tree/main/docs)
-- **Privacy Policy:** [https://app.proxiima.ai/#privacy](https://app.proxiima.ai/#privacy)
-- **Terms of Service:** [https://app.proxiima.ai/#terms](https://app.proxiima.ai/#terms)
-- **Imprint:** [https://app.proxiima.ai/#imprint](https://app.proxiima.ai/#imprint)
+- **Privacy Policy:** [https://app.proxiima.ai/privacy](https://app.proxiima.ai/privacy)
+- **Terms of Service:** [https://app.proxiima.ai/terms](https://app.proxiima.ai/terms)
+- **Imprint:** [https://app.proxiima.ai/imprint](https://app.proxiima.ai/imprint)
 - **Support:** [GitHub Issues](https://github.com/Aquilo-Solution-S/proxiima-plugin/issues) or [info@aquilo-solutions.com](mailto:info@aquilo-solutions.com)
 
 ## License

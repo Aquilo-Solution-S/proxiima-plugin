@@ -29,8 +29,8 @@
       "Write"
     ],
     "websiteURL": "https://app.proxiima.ai/",
-    "privacyPolicyURL": "https://app.proxiima.ai/#privacy",
-    "termsOfServiceURL": "https://app.proxiima.ai/#terms",
+    "privacyPolicyURL": "https://app.proxiima.ai/privacy",
+    "termsOfServiceURL": "https://app.proxiima.ai/terms",
     "defaultPrompt": [
       "Remember these two facts in Proxiima: our API deploys happen on Thursdays, and our last three releases shipped without rollback. Then derive an abstraction summarizing our release cadence.",
       "What does Proxiima know about our release cadence, and which underlying facts support that conclusion?",

@@ -13,8 +13,8 @@
   "homepage": "https://app.proxiima.ai/",
   "documentationUrl": "https://github.com/Aquilo-Solution-S/proxiima-plugin",
   "supportUrl": "https://github.com/Aquilo-Solution-S/proxiima-plugin/issues",
-  "privacyPolicyUrl": "https://app.proxiima.ai/#privacy",
-  "termsOfServiceUrl": "https://app.proxiima.ai/#terms",
+  "privacyPolicyUrl": "https://app.proxiima.ai/privacy",
+  "termsOfServiceUrl": "https://app.proxiima.ai/terms",
   "repository": "https://github.com/Aquilo-Solution-S/proxiima-plugin",
   "license": "Apache-2.0",
   "keywords": [
