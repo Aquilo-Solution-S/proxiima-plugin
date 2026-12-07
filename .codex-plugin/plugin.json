@@ -1,0 +1,45 @@
+{
+  "name": "proxiima",
+  "version": "1.0.0",
+  "description": "Shared, source-grounded memory for your AI agents across Claude, Codex, Grok, ChatGPT, and Cursor via app.proxiima.ai.",
+  "author": {
+    "name": "Aquilo Solution.S GmbH",
+    "url": "https://app.proxiima.ai/"
+  },
+  "homepage": "https://app.proxiima.ai/",
+  "repository": "https://github.com/Aquilo-Solution-S/proxiima-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "proxiima",
+    "memory",
+    "shared-memory",
+    "goals",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Proxiima",
+    "shortDescription": "One neutral, source-grounded memory across all your AI tools",
+    "longDescription": "Connect your AI agents to Proxiima (app.proxiima.ai). Store facts with provenance, derive abstractions and perspectives, track goals across sessions, and share team memory while keeping private memory private.",
+    "developerName": "Aquilo Solution.S GmbH",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://app.proxiima.ai/",
+    "privacyPolicyURL": "https://app.proxiima.ai/#privacy",
+    "termsOfServiceURL": "https://app.proxiima.ai/#terms",
+    "defaultPrompt": [
+      "Recall what we already know about this project before we decide",
+      "Consolidate what this session established into Proxiima",
+      "Create a goal in Proxiima and break it into checkable child goals"
+    ],
+    "brandColor": "#8A6A30",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
+    "logoDark": "./assets/icon-dark.png",
+    "screenshots": []
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "proxiima": {
+      "type": "http",
+      "url": "https://app.proxiima.ai/mcp"
+    }
+  }
+}

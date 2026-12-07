@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "proxiima-plugin",
+  "owner": {
+    "name": "Aquilo Solution.S GmbH",
+    "url": "https://app.proxiima.ai/"
+  },
+  "metadata": {
+    "description": "Official Proxiima plugin for app.proxiima.ai — shared, source-grounded memory for AI agents."
+  },
+  "plugins": [
+    {
+      "name": "proxiima",
+      "description": "Shared, source-grounded memory for your AI agents via app.proxiima.ai.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
