@@ -8,19 +8,12 @@
     "url": "https://github.com/Aquilo-Solution-S/proxiima-plugin",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/Aquilo-Solution-S/proxiima-plugin/main/assets/icon.png",
+      "src": "https://raw.githubusercontent.com/Aquilo-Solution-S/proxiima-plugin/main/.claude-plugin/icon.png",
       "mimeType": "image/png",
-      "sizes": ["1024x1024"],
-      "theme": "light"
-    },
-    {
-      "src": "https://raw.githubusercontent.com/Aquilo-Solution-S/proxiima-plugin/main/assets/icon-dark.png",
-      "mimeType": "image/png",
-      "sizes": ["1024x1024"],
-      "theme": "dark"
+      "sizes": ["1024x1024"]
     }
   ],
   "remotes": [

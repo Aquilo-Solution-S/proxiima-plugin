@@ -1,6 +1,6 @@
 {
   "name": "proxiima",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Agentic memory shared across all your AI tools — source-grounded, EU-hosted, free to start.",
   "author": {
     "name": "Aquilo Solution.S GmbH",
@@ -37,9 +37,9 @@
       "Create a goal in Proxiima titled \"Launch API v2\" with verifiable completion criteria and break it into two child goals."
     ],
     "brandColor": "#2c4c9b",
-    "composerIcon": "./assets/icon.png",
-    "logo": "./assets/icon.png",
-    "logoDark": "./assets/icon-dark.png",
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png",
+    "logoDark": "./.claude-plugin/icon.png",
     "screenshots": []
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "proxiima",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Agentic memory shared across all your AI tools — source-grounded, EU-hosted, free to start.",
   "mcpServers": "./.mcp.json",
   "privacyPolicyUrl": "https://app.proxiima.ai/privacy",
