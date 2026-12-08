@@ -1,9 +1,10 @@
 {
   "name": "proxiima",
-  "version": "1.0.1",
-  "description": "Agentic memory shared across all your AI tools — source-grounded, EU-hosted, free to start.",
+  "version": "1.0.2",
+  "description": "Shared agentic memory across AI tools — source-grounded and EU-hosted.",
   "author": {
     "name": "Aquilo Solution.S GmbH",
+    "email": "info@aquilo-solutions.com",
     "url": "https://aquilo-solutions.com"
   },
   "homepage": "https://app.proxiima.ai/",
@@ -20,26 +21,26 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Proxiima",
-    "shortDescription": "Agentic memory shared across all your AI tools — source-grounded, EU-hosted, free to start.",
-    "longDescription": "Proxiima gives your AI tools one neutral, durable memory at app.proxiima.ai. What one agent learns in a session, every other connected agent can recall — with full provenance back to where each piece of knowledge came from.\n\nKey capabilities:\n- Four memory kinds with lineage: store Facts (what happened), derive Abstractions (patterns grounded in facts), record Perspectives (judgments), and track checkable Goals across sessions.\n- Tiered recall and search: search by meaning, keywords, tags, or time range, and trace any conclusion back to its underlying source facts and attached files.\n- Private and shared team spaces: your personal memory stays private; group spaces let teams share what their agents learn with role-based access control.\n- Open source and EU-hosted: built on the open-source Proxiima engine (Apache-2.0) and hosted in the EU/EEA by Aquilo Solution.S GmbH.\n\nFree to start (1,000 memories, 5,000 agent reads/month, personal spaces). Upgrade anytime for higher limits and shared team groups.",
+    "shortDescription": "Shared memory for AI tools",
+    "longDescription": "Proxiima gives your AI tools one neutral, durable memory at app.proxiima.ai. What one agent learns in a session, every other connected agent can recall — with full provenance back to where each piece of knowledge came from.\n\nKey capabilities:\n- Four memory kinds with lineage: store Facts (what happened), derive Abstractions (patterns grounded in facts), record Perspectives (judgments), and track checkable Goals across sessions.\n- Tiered recall and search: search by meaning, keywords, tags, or time range, and trace any conclusion back to its underlying source facts and attached files.\n- Private and shared team spaces: your personal memory stays private; group spaces let teams share what their agents learn with role-based access control.\n- Open source and EU-hosted: built on the open-source Proxiima engine (Apache-2.0) and hosted in the EU/EEA by Aquilo Solution.S GmbH.\n\nWhat the server's tools can do (read, write, delete, publish, and access changes):\n- Create and update: store facts and conversation turns, upload files, derive abstractions or perspectives, move memories into groups, and create, edit, or close goals.\n- Delete and erase: hide, restore, or permanently delete/erase memories (core_forget), set automatic deletion/retention periods (core_set_retention), and remove people, teams, or a deleted team's memories (centauri_principal).\n- Publish and share: share or publish goals and grant bounded access to guests or groups (core_goal).\n- Change access and permissions: invite people, create teams, add or remove group members and change roles (core_membership, centauri_membership), revoke connected agents or devices (centauri_principal), and grant, modify, or revoke permissions (centauri_grant). Proxiima tools do not process payments or send external messages.",
     "developerName": "Aquilo Solution.S GmbH",
     "category": "Productivity",
     "capabilities": [
-      "Read",
-      "Write"
+      "Recall memories",
+      "Store and derive facts",
+      "Track goals",
+      "Manage shared team spaces"
     ],
     "websiteURL": "https://app.proxiima.ai/",
+    "supportURL": "https://github.com/Aquilo-Solution-S/proxiima-plugin",
     "privacyPolicyURL": "https://app.proxiima.ai/privacy",
     "termsOfServiceURL": "https://app.proxiima.ai/terms",
     "defaultPrompt": [
-      "Remember these two facts in Proxiima: our API deploys happen on Thursdays, and our last three releases shipped without rollback. Then derive an abstraction summarizing our release cadence.",
-      "What does Proxiima know about our release cadence, and which underlying facts support that conclusion?",
-      "Create a goal in Proxiima titled \"Launch API v2\" with verifiable completion criteria and break it into two child goals."
+      "Remember that our API deploys happen on Thursdays and derive an abstraction for our release cadence.",
+      "What does Proxiima know about our release cadence, and which underlying facts support it?",
+      "Create a Proxiima goal to launch API v2 with verifiable criteria and two child goals."
     ],
-    "brandColor": "#2c4c9b",
-    "composerIcon": "./.claude-plugin/icon.png",
-    "logo": "./.claude-plugin/icon.png",
-    "logoDark": "./.claude-plugin/icon.png",
-    "screenshots": []
+    "brandColor": "#2C4C9B",
+    "brandColorDark": "#6B8FE6"
   }
 }

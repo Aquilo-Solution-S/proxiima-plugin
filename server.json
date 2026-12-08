@@ -8,10 +8,10 @@
     "url": "https://github.com/Aquilo-Solution-S/proxiima-plugin",
     "source": "github"
   },
-  "version": "1.0.1",
+  "version": "1.0.2",
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/Aquilo-Solution-S/proxiima-plugin/main/.claude-plugin/icon.png",
+      "src": "https://raw.githubusercontent.com/Aquilo-Solution-S/proxiima-plugin/icon-v1/.claude-plugin/icon.png",
       "mimeType": "image/png",
       "sizes": ["1024x1024"]
     }
