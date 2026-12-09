@@ -1,0 +1,33 @@
+{
+  "name": "proxiima",
+  "displayName": "Proxiima",
+  "version": "1.0.2",
+  "description": "Agentic memory shared across all your AI tools — source-grounded, EU-hosted, free to start.",
+  "author": {
+    "name": "Aquilo Solution.S GmbH",
+    "email": "info@aquilo-solutions.com"
+  },
+  "publisher": "Aquilo Solution.S GmbH",
+  "homepage": "https://app.proxiima.ai/",
+  "repository": "https://github.com/Aquilo-Solution-S/proxiima-plugin",
+  "license": "Apache-2.0",
+  "logo": "https://raw.githubusercontent.com/Aquilo-Solution-S/proxiima-plugin/icon-v1/.claude-plugin/icon.png",
+  "keywords": [
+    "proxiima",
+    "memory",
+    "shared-memory",
+    "goals",
+    "knowledge-graph",
+    "mcp"
+  ],
+  "category": "integrations",
+  "tags": [
+    "proxiima",
+    "memory",
+    "goals",
+    "mcp",
+    "productivity"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

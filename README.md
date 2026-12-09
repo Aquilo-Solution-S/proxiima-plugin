@@ -45,6 +45,7 @@ Proxiima tools do **not** process payments, transfer funds, or send external mes
      /plugin install proxiima --marketplace Aquilo-Solution-S/proxiima-plugin
      ```
    - **Claude.ai / Claude Desktop:** Enable **Proxiima** from the Claude Directory (or add `https://app.proxiima.ai/mcp` as a custom connector).
+   - **Cursor / Grok Build:** Install **Proxiima** from **Customize** (Marketplace), or copy this repository into `~/.cursor/plugins/local/proxiima` for local testing.
    - **Grok:**
      ```sh
      grok plugin install https://github.com/Aquilo-Solution-S/proxiima-plugin --trust
