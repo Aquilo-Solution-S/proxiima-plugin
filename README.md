@@ -70,14 +70,15 @@ Its source is the open-source engine's [`plugins/proxiima-conversations`](https:
    - **Claude Code:** `claude plugin marketplace add Aquilo-Solution-S/proxiima-plugin`, then `claude plugin install proxiima-conversations@proxiima-plugin`.
    - **Codex:** `codex plugin marketplace add Aquilo-Solution-S/proxiima-plugin`, then `codex plugin add proxiima-conversations@proxiima-plugin`, and trust its hooks in `/hooks`.
    - **Grok:** `grok plugin marketplace add Aquilo-Solution-S/proxiima`, then `grok plugin install proxiima-conversations --trust`. Grok reads the engine's own marketplace, which follows its main branch.
-2. Ask your agent: *"Set up sending my conversations to Proxiima."* It signs in with a code you confirm at app.proxiima.ai, shows what it found on this machine, and sends nothing before you say what to send.
-3. Change or stop it the same way: *"Leave this project out."* *"Stop sending my conversations."*
+2. Ask your agent: *"Set up sending my conversations to Proxiima."* It signs in with a code you confirm at app.proxiima.ai, shows what it found on this machine, asks how long turns are kept, and sends nothing before you say what to send.
+3. Change or stop it the same way: *"Leave this project out."* *"Keep my turns for 30 days."* *"Stop sending my conversations."*
 
 What it sends and what it leaves out:
 
 - **Sent:** what you typed and each agent's answer. Tool input and output, thinking, and what an agent said on its way to a tool call are not.
 - **Credentials** in known formats, and values named as a password, secret, token or key, are replaced by their kind before a turn leaves your machine. A password written in a sentence is not found.
 - **Every turn is one memory** in your own space and counts toward your plan's memories.
+- **You say how long turns are kept:** a number of days, or for good. Proxiima erases conversation turns older than that, also ones it already holds. Notes your agent made from them stay.
 
 ## Network access & security
 

@@ -22,7 +22,7 @@
         "source": "git-subdir",
         "url": "https://github.com/Aquilo-Solution-S/Proxiima.git",
         "path": "plugins/proxiima-conversations",
-        "sha": "777c2ad750db40d0ca861b7a50e365eea943c36e"
+        "sha": "3ce8491881128f911f081ff8c90dca96f6207fe4"
       },
       "category": "productivity"
     }
