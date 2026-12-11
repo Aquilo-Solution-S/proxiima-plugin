@@ -14,6 +14,17 @@
       "description": "Agentic memory shared across all your AI tools — source-grounded, EU-hosted, free to start.",
       "source": "./",
       "category": "productivity"
+    },
+    {
+      "name": "proxiima-conversations",
+      "description": "Optional: sends what you and your agents said to Proxiima as conversation turns when a turn ends, with skills to set it up and to learn from the turns. Runs a Python script from hooks and signs in on its own; needs python3 on macOS or Linux.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Aquilo-Solution-S/Proxiima.git",
+        "path": "plugins/proxiima-conversations",
+        "sha": "777c2ad750db40d0ca861b7a50e365eea943c36e"
+      },
+      "category": "productivity"
     }
   ]
 }
