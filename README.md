@@ -60,13 +60,40 @@ Proxiima tools do **not** process payments, transfer funds, or send external mes
 - *"Consolidate what we established in this session into Proxiima."*
 - *"Forget our old staging server IP across Proxiima."*
 
+## Optional: send your conversations
+
+`proxiima-conversations` is a second plugin. It does nothing until you install it and turn it on. From then it sends what you typed and what your agents answered to your own space in Proxiima, one conversation turn at a time, so an agent can search them later and turn them into notes.
+
+Its source is the open-source engine's [`plugins/proxiima-conversations`](https://github.com/Aquilo-Solution-S/Proxiima/tree/main/plugins/proxiima-conversations). This repository holds no copy: its marketplace names one commit of that folder.
+
+1. Install it:
+   - **Claude Code:** `claude plugin marketplace add Aquilo-Solution-S/proxiima-plugin`, then `claude plugin install proxiima-conversations@proxiima-plugin`.
+   - **Codex:** `codex plugin marketplace add Aquilo-Solution-S/proxiima-plugin`, then `codex plugin add proxiima-conversations@proxiima-plugin`, and trust its hooks in `/hooks`.
+   - **Grok:** `grok plugin marketplace add Aquilo-Solution-S/proxiima`, then `grok plugin install proxiima-conversations --trust`. Grok reads the engine's own marketplace, which follows its main branch.
+2. Ask your agent: *"Set up sending my conversations to Proxiima."* It signs in with a code you confirm at app.proxiima.ai, shows what it found on this machine, asks how long turns are kept, and sends nothing before you say what to send.
+3. Change or stop it the same way: *"Leave this project out."* *"Keep my turns for 30 days."* *"Stop sending my conversations."*
+
+What it sends and what it leaves out:
+
+- **Sent:** what you typed and each agent's answer. Tool input and output, thinking, and what an agent said on its way to a tool call are not.
+- **Credentials** in known formats, and values named as a password, secret, token or key, are replaced by their kind before a turn leaves your machine. A password written in a sentence is not found.
+- **Every turn is one memory** in your own space and counts toward your plan's memories.
+- **You say how long turns are kept:** a number of days, or for good. Proxiima erases conversation turns older than that, also ones it already holds. Notes your agent made from them stay.
+
 ## Network access & security
 
-This plugin ships **no local scripts, binaries, or lifecycle hooks**. Its only network endpoint is the hosted Proxiima MCP server:
+The `proxiima` plugin ships **no local scripts, binaries, or lifecycle hooks**. Its only network endpoint is the hosted Proxiima MCP server:
 
 - **Endpoint:** `https://app.proxiima.ai/mcp`
 - **Authentication:** Standard OAuth 2.1 with PKCE (`/.well-known/oauth-protected-resource/mcp` and `/.well-known/oauth-authorization-server`). No static API keys are stored in the plugin.
 - **Data residency:** Memories are stored in the EU/EEA by Aquilo Solution.S GmbH.
+
+The optional `proxiima-conversations` plugin is different, which is why it is a plugin of its own:
+
+- **It runs a script.** One Python file, standard library only, started by two hooks: when a turn ends and at your next prompt. The hook returns at once and adds nothing to the model's context.
+- **It reads** the session files Claude Code, Codex and Grok keep on your machine.
+- **It sends** turns to the server you signed it in to, and signs in at the issuer that server names. It follows no redirect.
+- **It keeps** its own sign-in (OAuth device grant) and its settings in `~/.proxiima-conversations`. The sign-in file is readable by you only.
 
 ## Self-hosted deployments
 
