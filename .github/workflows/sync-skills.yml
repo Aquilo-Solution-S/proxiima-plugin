@@ -1,8 +1,9 @@
 name: Sync skills
 
 # Takes the skills app.proxiima.ai serves (.github/sync/skills.py) into one pull request, whose
-# merge publishes them. A pull request this workflow opens starts no workflow of its own, so it
-# dispatches the `skills` check on the pull request's head.
+# merge publishes them. Its `skills` check is the pull request's own run: GitHub holds that run
+# for "Approve and run" while it counts the Actions bot as a first-time contributor, and a check
+# dispatched on the branch does not count for the pull request.
 
 on:
   schedule:
@@ -20,8 +21,6 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-      actions: write
-      checks: read
     env:
       BRANCH: sync/skills
       TITLE: "chore(skills): take the skills app.proxiima.ai serves"
@@ -64,8 +63,4 @@ jobs:
             exit 0
           else
             gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
-          fi
-          runs=$(gh api "repos/$GITHUB_REPOSITORY/commits/$head/check-runs?check_name=skills" --jq '.total_count')
-          if [ "$runs" = 0 ]; then
-            gh workflow run skills.yml --ref "$BRANCH"
           fi
