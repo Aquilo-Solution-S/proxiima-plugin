@@ -1,0 +1,71 @@
+name: Sync skills
+
+# Takes the skills app.proxiima.ai serves (.github/sync/skills.py) into one pull request, whose
+# merge publishes them. A pull request this workflow opens starts no workflow of its own, so it
+# dispatches the `skills` check on the pull request's head.
+
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sync-skills
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+      checks: read
+    env:
+      BRANCH: sync/skills
+      TITLE: "chore(skills): take the skills app.proxiima.ai serves"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Take the served skills
+        run: python3 .github/sync/skills.py write > "$RUNNER_TEMP/body.md"
+
+      - name: Open or update the pull request
+        run: |
+          set -euo pipefail
+          git add -A
+          open=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')
+          if git diff --cached --quiet; then
+            echo "skills/ holds the served skills."
+            if [ -n "$open" ]; then
+              gh pr close "$open" --delete-branch --comment "app.proxiima.ai serves main's skills again."
+            fi
+            exit 0
+          fi
+          if git fetch --quiet origin "$BRANCH" 2>/dev/null && git diff --cached --quiet FETCH_HEAD; then
+            head=$(git rev-parse FETCH_HEAD)
+            echo "$BRANCH already holds the served skills at $head."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            { echo "$TITLE"; echo; cat "$RUNNER_TEMP/body.md"; } | git commit --quiet --file -
+            git push --force origin "HEAD:refs/heads/$BRANCH"
+            head=$(git rev-parse HEAD)
+          fi
+          declined=$(gh pr list --head "$BRANCH" --state closed --json headRefOid --jq ".[] | select(.headRefOid == \"$head\") | .headRefOid")
+          if [ -n "$open" ]; then
+            gh pr edit "$open" --body-file "$RUNNER_TEMP/body.md"
+          elif [ -n "$declined" ]; then
+            echo "A closed pull request declined $head; the next served change opens a new one."
+            exit 0
+          else
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          fi
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/commits/$head/check-runs?check_name=skills" --jq '.total_count')
+          if [ "$runs" = 0 ]; then
+            gh workflow run skills.yml --ref "$BRANCH"
+          fi

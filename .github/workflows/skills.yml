@@ -1,0 +1,31 @@
+name: Skills
+
+# `skills/` is main's or the skills app.proxiima.ai serves (.github/sync/skills.py). A skill is
+# changed where it comes from and reaches this plugin through the Sync skills pull request.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Test the sync
+        run: python3 -m unittest discover -s .github/sync
+
+      - name: skills/ is main's or the served skills
+        run: |
+          set -euo pipefail
+          if git diff --quiet origin/main -- skills; then
+            echo "skills/ is main's."
+          else
+            python3 .github/sync/skills.py check
+          fi

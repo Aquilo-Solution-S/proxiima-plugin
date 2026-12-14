@@ -28,12 +28,7 @@ Proxiima tools do **not** process payments, transfer funds, or send external mes
 ## What this plugin includes
 
 - **Remote MCP server:** Connects directly to `https://app.proxiima.ai/mcp` over Streamable HTTP with OAuth 2.1 + PKCE sign-in.
-- **Skills:**
-  - `recall` — Find the right spaces to read, choose between `core_recall`, `core_search_memories`, and `core_think`, read full memories, and trace conclusions back to their underlying Facts.
-  - `consolidate` — Decide what a session established, record missing Facts, and derive Abstractions that supersede contradicted conclusions.
-  - `forget` — Find every version of a subject's memories and derived conclusions, forget them in their spaces, and re-derive what still holds from surviving grounds.
-  - `goals` — Frame checkable Goals with motivating Perspectives and supporting evidence, decompose into child goals, share only after explicit confirmation, and close with evidence.
-  - `sky-manage` — Inspect and manage teams, invitations, connected agents, permissions, and pending Questions in your Proxiima home (always asking before any change).
+- **Skills** that teach your agent to use its memory well: recall before it acts, consolidate what a session established, forget a subject, work with goals, and manage your home's people. They are in [`skills/`](skills/), each described in its `SKILL.md`, and are the skills app.proxiima.ai serves for the release it runs ([where they come from](#where-the-skills-come-from)).
 
 ## Getting started
 
@@ -62,11 +57,17 @@ Proxiima tools do **not** process payments, transfer funds, or send external mes
 
 ## Network access & security
 
-This plugin ships **no local scripts, binaries, or lifecycle hooks**. Its only network endpoint is the hosted Proxiima MCP server:
+This plugin **runs nothing on your machine**: it has no lifecycle hooks, and its skills are text. The script under `.github/` is this repository's CI, which no agent runs. The plugin's only network endpoint is the hosted Proxiima MCP server:
 
 - **Endpoint:** `https://app.proxiima.ai/mcp`
 - **Authentication:** Standard OAuth 2.1 with PKCE (`/.well-known/oauth-protected-resource/mcp` and `/.well-known/oauth-authorization-server`). No static API keys are stored in the plugin.
 - **Data residency:** Memories are stored in the EU/EEA by Aquilo Solution.S GmbH.
+
+## Where the skills come from
+
+`skills/` holds the skills `https://app.proxiima.ai/plugin.tar.gz` serves: the bundle app.proxiima.ai renders for the release it runs, with the memory skills of the [Proxiima engine](https://github.com/Aquilo-Solution-S/Proxiima/tree/main/plugins) that release pins and the home's own. The **Sync skills** workflow takes them into a pull request, and its merge publishes them with a new patch version. What it takes, and what it refuses, is in [`.github/sync/skills.py`](.github/sync/skills.py).
+
+A skill is changed where it comes from. A pull request that edits `skills/` otherwise fails the `skills` check.
 
 ## Self-hosted deployments
 
