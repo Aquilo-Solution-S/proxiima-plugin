@@ -19,6 +19,7 @@ group or a grant by the id a read answered.
 | Remove a person or a team | `centauri_principal` `remove` with its `id` |
 | See or change what someone may do | `centauri_read_grant` `read`, then `centauri_grant` `set` (`holder`, `what`, `where`, `whose`) or `remove` |
 | See what waits for your person | `centauri_read_question` `read`; with `id` it answers one Question in full |
+| Put a decision to your person or a team | `centauri_ask_question` `ask` with `to`, `text` and two to four `options` (`id`, `label`), optionally one `recommended`; read the pick back with `centauri_read_question` `read` and its `id` |
 | Follow what happens | `centauri_event` `read`; pass back the `cursor` it answered to wait for the next rows |
 
 - **Ask before every change.** Inviting, removing, revoking and granting act
