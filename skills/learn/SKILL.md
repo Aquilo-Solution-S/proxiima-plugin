@@ -36,11 +36,13 @@ this skill before turns grow that old.
 
    For the next page, pass the page's `next_cursor` as `cursor`. The pass is
    finished when a page's `has_more` is false. A page shows each turn's
-   `title` and `snippet`, and its `fields`: `speaker` (`user` or `agent`)
-   tells the user's words from an agent's, and `conversation_id` groups the
-   turns of one conversation, without a full read. A turn another store
-   holds (its hit names a `store`) shows no `fields`. Most turns carry
-   nothing worth keeping. Read a turn's full text (search again with
+   `title` and `snippet`, and in the object `turn`, without a full read:
+   `speaker` (`user` or `agent`) tells the user's words from an agent's,
+   `conversation_id` groups the turns of one conversation, and `tool` and
+   `said_at` tell where and when it was said, `null` where that is not known.
+   A turn another store holds (its hit names a `store`) carries `turn` too; one
+   that could not be read is left out, and `unanswered` names its store. Most
+   turns carry nothing worth keeping. Read a turn's full text (search again with
    `include_body: true`, or read `proxiima://memory/{id}`) only where a
    snippet shows something to keep. Read at most 8 pages in one run: a larger
    page does not fit into one tool answer, and the rest of the pass waits for
@@ -63,7 +65,23 @@ this skill before turns grow that old.
    (`exclude_schema_ids: ["core/utterance-v1"]`). A note that already covers
    it is revised with `supersedes`, never written twice.
 
-5. **Write each note** with `core_derive`: `kind: "Abstraction"`,
+5. **Record each decision** with `core_decide`, when it is advertised,
+   without asking first. A new rule or a change of the user's own that holds
+   from now on or from a date is a decision too, even if they never said
+   "decide". `statement` says the decision in one sentence as it holds.
+   `rests_on` names the sentences with the choice and its reason, which often
+   stands in an earlier turn, each by the `memory` id of its turn as `turn` and a few
+   words that stand in it once as `anchor`: the whole sentence around them is
+   kept. Put an agent's question before the user's "yes" and give the "yes"
+   `answers`, the question's position in the list, counted from 0. A decision
+   that replaces a stored one names it in `supersedes`; one the user took back
+   is replaced too, by what holds now. Read the turns whole first: a refusal
+   names the sentence whose words do not fit. An idea, a wish, an open
+   question, a supposition, an exception for one time, a task that was only
+   being done, what somebody else decided, a preference about style and
+   something already recorded are no decisions.
+
+   **Write each other note** with `core_derive`: `kind: "Abstraction"`,
    `source_handles` = the `memory` ids of the turns it rests on,
    `tags: ["learned"]`. One matter per note. The title uses the words the
    user would search with. Put dates into the text: the note's own time is
